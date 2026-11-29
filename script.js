@@ -147,7 +147,8 @@ async function handleSignUp(event) {
     };
 
     renderOnboardingSubjects();
-    switchView('onboarding');
+    switchView('verification');
+    document.getElementById('verify-email-display').innerText = email;
   } catch (err) {
     if (errorEl) {
       errorEl.innerText = "Error: " + err.message;
