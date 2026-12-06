@@ -130,47 +130,48 @@ function switchView(viewName) {
 
 // 1. Sign Up Step 1: Account Checks (Resilient Fallback)
 async function handleSignUp(event) {
-  event.preventDefault();
-  const username = document.getElementById('signup-username').value.trim();
-  const email = document.getElementById('signup-email').value.trim().toLowerCase();
-  const password = document.getElementById('signup-password').value;
-  const errorEl = document.getElementById('signup-error');
+      if (event && typeof event.preventDefault === 'function') {
+              event.preventDefault();
+                  }
+                      const username = document.getElementById('signup-username').value.trim();
+                          const email = document.getElementById('signup-email').value.trim().toLowerCase();
+                              const password = document.getElementById('signup-password').value;
+                                  const errorEl = document.getElementById('signup-error');
 
-  try {
-    if (sb) {
-      const { error } = await sb.auth.signUp({
-        email: email,
-        password: password,
-        options: { data: { username: username } }
-      });
-      if (error) {
-        throw error;
-      }
-    }
+                                      try {
+                                              if (sb) {
+                                                          const { data, error } = await sb.auth.signUp({
+                                                                          email: email,
+                                                                                          password: password,
+                                                                                                          options: { data: { username: username } }
+                                                                                                                      });
+                                                                                                                                  if (error) {
+                                                                                                                                                  throw error;
+                                                                                                                                                              }
+                                                                                                                                                                      }
 
+                                                                                                                                                                              if (errorEl) errorEl.style.display = 'none';
 
-    if (errorEl) errorEl.style.display = 'none';
-    
-    pendingSignUpData = {
-      username,
-      email,
-      password,
-      subjects: {},
-      todayMinutes: 0,
-      lastStudiedDate: new Date().toDateString(),
-      streakDays: 1
-    };
+                                                                                                                                                                                      pendingSignUpData = {
+                                                                                                                                                                                                  username: username,
+                                                                                                                                                                                                              email: email,
+                                                                                                                                                                                                                          password: password,
+                                                                                                                                                                                                                                      subjects: {},
+                                                                                                                                                                                                                                                  todayMinutes: 0,
+                                                                                                                                                                                                                                                              lastStudiedDate: new Date().toDateString()
+                                                                                                                                                                                                                                                                      };
 
-    renderOnboardingSubjects();
-    switchView('verification');
-    document.getElementById('verify-email-display').innerText = email;
-  } catch (err) {
-    if (errorEl) {
-      errorEl.innerText = "Error: " + err.message;
-      errorEl.style.display = 'block';
-    }
-  }
-}
+                                                                                                                                                                                                                                                                              renderOnboardingSubjects();
+                                                                                                                                                                                                                                                                                      switchView('verification');
+                                                                                                                                                                                                                                                                                              document.getElementById('verify-email-display').innerText = email;
+                                                                                                                                                                                                                                                                                                  } catch (err) {
+                                                                                                                                                                                                                                                                                                          if (errorEl) {
+                                                                                                                                                                                                                                                                                                                      errorEl.innerText = "Error: " + err.message;
+                                                                                                                                                                                                                                                                                                                                  errorEl.style.display = 'block';
+                                                                                                                                                                                                                                                                                                                                          }
+                                                                                                                                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                                                                                                                                              }                                                                                                                                          
+
 
 // Render Onboarding Subject Picker
 function renderOnboardingSubjects() {
