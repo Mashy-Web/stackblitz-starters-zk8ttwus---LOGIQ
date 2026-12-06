@@ -10,7 +10,22 @@ try {
 } catch (e) {
  console.warn("Supabase initialization skipped, using local fallback.");
 }
+try {
+      if (window.supabase) {
+              sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                  }
+                  } catch (e) {
+                      console.warn("Supabase initialization skipped, using...");
+                      }
 
+                      // Listen for authentication state changes (handles email verification and login)
+                      if (sb) {
+                          sb.auth.onAuthStateChange((event, session) => {
+                                  if (event === 'SIGNED_IN' && session) {
+                                              switchView('dashboard');
+                                                      }
+                                                          });
+                                                          }
 // EXAM BOARD DATA DICTIONARY
 const EXAM_BOARD_DATA = {
   "Biology (Triple)": {
@@ -129,7 +144,7 @@ async function handleSignUp(event) {
         options: { data: { username: username } }
       });
       if (error) {
-        console.warn("Supabase Notice:", error.message);
+        throw error;
       }
     }
 
