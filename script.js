@@ -18,18 +18,41 @@ try {
                       console.warn("Supabase initialization skipped, using...");
                       }
 
-                      // Listen for authentication state changes (handles email verification and login)
+// Listen for authentication state changes (handles email verification and login)
 if (sb) {
   sb.auth.onAuthStateChange(async (event, session) => {
-      if (event === 'SIGNED_IN' && session) {
-          // Check if user has already completed onboarding/saved subjects
-          switchView('onboarding');
-          if (typeof renderOnboardingSubjects === 'function') {
-              renderOnboardingSubjects();
+      if (event === 'SIGNED_IN' && session && session.user) {
+          if (typeof loadProgressFromSupabase === 'function') {
+              const cloudData = await loadProgressFromSupabase();
+              if (cloudData) {
+                  localStorage.setItem('arkendon_users', JSON.stringify(cloudData));
+              }
+          }
+
+          const email = session.user.email.toLowerCase();
+          const usersDB = typeof getUsersDB === 'function' ? getUsersDB() : {};
+          const existingUser = usersDB[email];
+
+          if (existingUser && existingUser.subjects && existingUser.subjects.length > 0) {
+              currentUser = existingUser;
+              const navUsername = document.getElementById('nav-username');
+              if (navUsername) navUsername.innerText = currentUser.username || email.split('@')[0];
+              switchView('dashboard');
+          } else {
+              currentUser = existingUser || {
+                  email: email,
+                  username: session.user.user_metadata?.username || email.split('@')[0],
+                  subjects: []
+              };
+              switchView('onboarding');
+              if (typeof renderOnboardingSubjects === 'function') {
+                  renderOnboardingSubjects();
+              }
           }
       }
   });
 }
+
 // EXAM BOARD DATA DICTIONARY
 const EXAM_BOARD_DATA = {
   "Biology (Triple)": {
