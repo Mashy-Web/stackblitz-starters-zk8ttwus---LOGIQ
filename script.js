@@ -18,40 +18,57 @@ try {
                       console.warn("Supabase initialization skipped, using...");
                       }
 
-// Listen for authentication state changes (handles email verification and login)
+// Check active session on initial page load & listen for auth changes
 if (sb) {
-  sb.auth.onAuthStateChange(async (event, session) => {
-      if (event === 'SIGNED_IN' && session && session.user) {
-          if (typeof loadProgressFromSupabase === 'function') {
-              const cloudData = await loadProgressFromSupabase();
-              if (cloudData) {
-                  localStorage.setItem('arkendon_users', JSON.stringify(cloudData));
-              }
-          }
+    // 1. Initial page load check
+        sb.auth.getSession().then(async ({ data: { session } }) => {
+                await handleAuthSession(session);
+                    });
 
-          const email = session.user.email.toLowerCase();
-          const usersDB = typeof getUsersDB === 'function' ? getUsersDB() : {};
-          const existingUser = usersDB[email];
+                        // 2. Ongoing auth changes (login, logout, email verification clicks)
+                            sb.auth.onAuthStateChange(async (event, session) => {
+                                    if (event === 'SIGNED_IN' && session) {
+                                                await handleAuthSession(session);
+                                                        }
+                                                            });
+                                                            }
 
-          if (existingUser && existingUser.subjects && existingUser.subjects.length > 0) {
-              currentUser = existingUser;
-              const navUsername = document.getElementById('nav-username');
-              if (navUsername) navUsername.innerText = currentUser.username || email.split('@')[0];
-              switchView('dashboard');
-          } else {
-              currentUser = existingUser || {
-                  email: email,
-                  username: session.user.user_metadata?.username || email.split('@')[0],
-                  subjects: []
-              };
-              switchView('onboarding');
-              if (typeof renderOnboardingSubjects === 'function') {
-                  renderOnboardingSubjects();
-              }
-          }
-      }
-  });
-}
+                                                            // Helper function to handle routing based on user profile state
+                                                            async function handleAuthSession(session) {
+                                                                if (!session || !session.user) {
+                                                                        if (typeof switchView === 'function') switchView('view-auth');
+                                                                                return;
+                                                                                    }
+
+                                                                                        if (typeof loadProgressFromSupabase === 'function') {
+                                                                                                const cloudData = await loadProgressFromSupabase();
+                                                                                                        if (cloudData) {
+                                                                                                                    localStorage.setItem('arkendon_users', JSON.stringify(cloudData));
+                                                                                                                            }
+                                                                                                                                }
+
+                                                                                                                                    const email = session.user.email.toLowerCase();
+                                                                                                                                        const usersDB = typeof getUsersDB === 'function' ? getUsersDB() : {};
+                                                                                                                                            const existingUser = usersDB[email];
+
+                                                                                                                                                if (existingUser && existingUser.subjects && existingUser.subjects.length > 0) {
+                                                                                                                                                        currentUser = existingUser;
+                                                                                                                                                                const navUsername = document.getElementById('nav-username');
+                                                                                                                                                                        if (navUsername) navUsername.innerText = currentUser.username || email.split('@')[0];
+                                                                                                                                                                                if (typeof switchView === 'function') switchView('dashboard');
+                                                                                                                                                                                    } else {
+                                                                                                                                                                                            currentUser = existingUser || {
+                                                                                                                                                                                                        email: email,
+                                                                                                                                                                                                                    username: (session.user.user_metadata && session.user.user_metadata.username) || email.split('@')[0],
+                                                                                                                                                                                                                                subjects: []
+                                                                                                                                                                                                                                        };
+                                                                                                                                                                                                                                                if (typeof switchView === 'function') switchView('onboarding');
+                                                                                                                                                                                                                                                        if (typeof renderOnboardingSubjects === 'function') {
+                                                                                                                                                                                                                                                                    renderOnboardingSubjects();
+                                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                                
 
 // EXAM BOARD DATA DICTIONARY
 const EXAM_BOARD_DATA = {
