@@ -19,13 +19,17 @@ try {
                       }
 
                       // Listen for authentication state changes (handles email verification and login)
-                      if (sb) {
-                          sb.auth.onAuthStateChange((event, session) => {
-                                  if (event === 'SIGNED_IN' && session) {
-                                              switchView('dashboard');
-                                                      }
-                                                          });
-                                                          }
+if (sb) {
+  sb.auth.onAuthStateChange(async (event, session) => {
+      if (event === 'SIGNED_IN' && session) {
+          // Check if user has already completed onboarding/saved subjects
+          switchView('onboarding');
+          if (typeof renderOnboardingSubjects === 'function') {
+              renderOnboardingSubjects();
+          }
+      }
+  });
+}
 // EXAM BOARD DATA DICTIONARY
 const EXAM_BOARD_DATA = {
   "Biology (Triple)": {
