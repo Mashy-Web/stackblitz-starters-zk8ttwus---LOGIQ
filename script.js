@@ -36,7 +36,7 @@ if (sb) {
                                                             // Helper function to handle routing based on user profile state
                                                             async function handleAuthSession(session) {
                                                                 if (!session || !session.user) {
-                                                                        if (typeof switchView === 'function') switchView('view-auth');
+                                                                        if (typeof switchView === 'function') switchView('landing-page');
                                                                                 return;
                                                                                     }
 
