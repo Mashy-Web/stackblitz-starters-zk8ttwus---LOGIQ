@@ -1,0 +1,1053 @@
+[
+  {
+    "id": "biology-triple",
+    "name": "Biology (Triple)",
+    "specifications": [
+      {
+        "id": "biology-triple-aqa",
+        "board": "AQA",
+        "name": "AQA",
+        "topics": [
+          {
+            "id": "biology-triple-aqa/cells-and-microscopy",
+            "name": "Cells and Microscopy"
+          },
+          {
+            "id": "biology-triple-aqa/exchanging-substances",
+            "name": "Exchanging Substances"
+          },
+          {
+            "id": "biology-triple-aqa/organisation-enzymes-and-circulation",
+            "name": "Organisation, Enzymes and Circulation"
+          },
+          {
+            "id": "biology-triple-aqa/disease-and-plant-organisation",
+            "name": "Disease and Plant Organisation"
+          },
+          {
+            "id": "biology-triple-aqa/infection-response",
+            "name": "Infection Response"
+          },
+          {
+            "id": "biology-triple-aqa/bioenergetics",
+            "name": "Bioenergetics"
+          },
+          {
+            "id": "biology-triple-aqa/the-nervous-system",
+            "name": "The Nervous System"
+          },
+          {
+            "id": "biology-triple-aqa/hormones",
+            "name": "Hormones"
+          },
+          {
+            "id": "biology-triple-aqa/dna-and-reproduction",
+            "name": "DNA and Reproduction"
+          },
+          {
+            "id": "biology-triple-aqa/variation-evolution-and-classification",
+            "name": "Variation, Evolution and Classification"
+          },
+          {
+            "id": "biology-triple-aqa/ecology-and-cycles",
+            "name": "Ecology and Cycles"
+          },
+          {
+            "id": "biology-triple-aqa/ecosystems-biodiversity-and-food-production",
+            "name": "Ecosystems, Biodiversity & Food production"
+          },
+          {
+            "id": "biology-triple-aqa/biology-practicals",
+            "name": "Biology Practicals"
+          }
+        ]
+      },
+      {
+        "id": "biology-triple-edexcel",
+        "board": "Edexcel",
+        "name": "Edexcel",
+        "topics": [
+          {
+            "id": "biology-triple-edexcel/key-concepts-in-biology",
+            "name": "Key Concepts in Biology"
+          },
+          {
+            "id": "biology-triple-edexcel/cells-and-control",
+            "name": "Cells & Control"
+          },
+          {
+            "id": "biology-triple-edexcel/genetics",
+            "name": "Genetics"
+          },
+          {
+            "id": "biology-triple-edexcel/natural-selection-and-genetic-modification",
+            "name": "Natural Selection & Genetic Modification"
+          },
+          {
+            "id": "biology-triple-edexcel/health-disease-and-medicine-development",
+            "name": "Health, Disease & Medicine Development",
+            "legacyName": "Health, Disease & Medicine Devlopment"
+          },
+          {
+            "id": "biology-triple-edexcel/plant-structures-and-functions",
+            "name": "Plant Structures & Functions"
+          },
+          {
+            "id": "biology-triple-edexcel/animal-coordination-control-and-homeostasis",
+            "name": "Animal Coordination, Control and Homeostasis"
+          },
+          {
+            "id": "biology-triple-edexcel/exchange-and-transport-in-animals",
+            "name": "Exchange & Transport in Animals"
+          },
+          {
+            "id": "biology-triple-edexcel/ecosystems-and-material-cycles",
+            "name": "Ecosystems & Material Cycles"
+          },
+          {
+            "id": "biology-triple-edexcel/biology-practicals",
+            "name": "Biology Practicals"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maths",
+    "name": "Maths",
+    "specifications": [
+      {
+        "id": "maths-aqa",
+        "board": "AQA",
+        "name": "AQA",
+        "topics": [
+          {
+            "id": "maths-aqa/number",
+            "name": "Number"
+          },
+          {
+            "id": "maths-aqa/algebra",
+            "name": "Algebra"
+          },
+          {
+            "id": "maths-aqa/graphs",
+            "name": "Graphs"
+          },
+          {
+            "id": "maths-aqa/ratio-proportion-and-rates-of-change",
+            "name": "Ratio, Proportion and Rates of Change"
+          },
+          {
+            "id": "maths-aqa/geometry-and-measures",
+            "name": "Geometry and Measures"
+          },
+          {
+            "id": "maths-aqa/pythagoras-and-trigonometry",
+            "name": "Pythagoras & Trigonometry"
+          },
+          {
+            "id": "maths-aqa/probability-and-statistics",
+            "name": "Probability & Statistics"
+          }
+        ]
+      },
+      {
+        "id": "maths-edexcel",
+        "board": "Edexcel",
+        "name": "Edexcel",
+        "topics": [
+          {
+            "id": "maths-edexcel/number",
+            "name": "Number"
+          },
+          {
+            "id": "maths-edexcel/algebra",
+            "name": "Algebra"
+          },
+          {
+            "id": "maths-edexcel/graphs",
+            "name": "Graphs"
+          },
+          {
+            "id": "maths-edexcel/ratio-proportion-and-rates-of-change",
+            "name": "Ratio, Proportion & Rates of Change"
+          },
+          {
+            "id": "maths-edexcel/geometry-and-measures",
+            "name": "Geometry and Measures"
+          },
+          {
+            "id": "maths-edexcel/pythagoras-and-trigonometry",
+            "name": "Pythagoras & Trigonometry"
+          },
+          {
+            "id": "maths-edexcel/probability-and-statistics",
+            "name": "Probability & Statistics"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chemistry-triple",
+    "name": "Chemistry (Triple)",
+    "specifications": [
+      {
+        "id": "chemistry-triple-aqa",
+        "board": "AQA",
+        "name": "AQA",
+        "topics": [
+          {
+            "id": "chemistry-triple-aqa/atomic-structure-and-periodic-table",
+            "name": "Atomic Structure & Periodic Table"
+          },
+          {
+            "id": "chemistry-triple-aqa/bonding-structure-and-matter-properties",
+            "name": "Bonding Structure and Matter Properties"
+          },
+          {
+            "id": "chemistry-triple-aqa/quantitative-chemistry",
+            "name": "Quantitative Chemistry"
+          },
+          {
+            "id": "chemistry-triple-aqa/chemical-changes",
+            "name": "Chemical Changes"
+          },
+          {
+            "id": "chemistry-triple-aqa/organic-chemistry",
+            "name": "Organic Chemistry"
+          },
+          {
+            "id": "chemistry-triple-aqa/energy-changes",
+            "name": "Energy Changes"
+          },
+          {
+            "id": "chemistry-triple-aqa/rate-and-extent-of-chemical-change",
+            "name": "Rate & Extent of Chemical Change"
+          },
+          {
+            "id": "chemistry-triple-aqa/chemical-analysis",
+            "name": "Chemical Analysis"
+          },
+          {
+            "id": "chemistry-triple-aqa/chemistry-of-the-atmosphere",
+            "name": "Chemistry of the Atmosphere"
+          },
+          {
+            "id": "chemistry-triple-aqa/using-resources",
+            "name": "Using Resources"
+          },
+          {
+            "id": "chemistry-triple-aqa/chemistry-practicals",
+            "name": "Chemistry Practicals"
+          }
+        ]
+      },
+      {
+        "id": "chemistry-triple-edexcel",
+        "board": "Edexcel",
+        "name": "Edexcel",
+        "topics": [
+          {
+            "id": "chemistry-triple-edexcel/key-concepts-in-chemistry",
+            "name": "Key Concepts in Chemistry"
+          },
+          {
+            "id": "chemistry-triple-edexcel/states-of-matter-and-mixtures",
+            "name": "States of Matter and Mixtures"
+          },
+          {
+            "id": "chemistry-triple-edexcel/chemical-changes-and-electrolysis",
+            "name": "Chemical Changes and Electrolysis"
+          },
+          {
+            "id": "chemistry-triple-edexcel/extracting-metals-and-equilibrium",
+            "name": "Extracting Metals and Equilibrium"
+          },
+          {
+            "id": "chemistry-triple-edexcel/quantitative-chemistry",
+            "name": "Quantitative Chemistry"
+          },
+          {
+            "id": "chemistry-triple-edexcel/transition-metals-alloys-and-the-haber-process",
+            "name": "Transition Metals, Alloys and the Haber Process"
+          },
+          {
+            "id": "chemistry-triple-edexcel/groups-in-the-periodic-table",
+            "name": "Groups in the Periodic Table"
+          },
+          {
+            "id": "chemistry-triple-edexcel/rate-of-reaction-and-energy-changes",
+            "name": "Rate of Reaction & Energy Changes"
+          },
+          {
+            "id": "chemistry-triple-edexcel/fuels-and-earth-science",
+            "name": "Fuels & Earth Science"
+          },
+          {
+            "id": "chemistry-triple-edexcel/organic-chemistry",
+            "name": "Organic Chemistry"
+          },
+          {
+            "id": "chemistry-triple-edexcel/nanoparticles-anions-cations-and-flame-photometry",
+            "name": "Nanoparticles, Anions, Cations & Flame Photometry"
+          },
+          {
+            "id": "chemistry-triple-edexcel/chemistry-practical-skills",
+            "name": "Chemistry Practical Skills"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "physics-triple",
+    "name": "Physics (Triple)",
+    "specifications": [
+      {
+        "id": "physics-triple-aqa",
+        "board": "AQA",
+        "name": "AQA",
+        "topics": [
+          {
+            "id": "physics-triple-aqa/energy-stores-and-transfers",
+            "name": "Energy Stores & Transfers"
+          },
+          {
+            "id": "physics-triple-aqa/energy-resources",
+            "name": "Energy Resources"
+          },
+          {
+            "id": "physics-triple-aqa/circuits",
+            "name": "Circuits"
+          },
+          {
+            "id": "physics-triple-aqa/everyday-electricity",
+            "name": "Everyday Electricity",
+            "legacyName": "Everyday Electricty"
+          },
+          {
+            "id": "physics-triple-aqa/particle-model-of-matter",
+            "name": "Particle Model of Matter"
+          },
+          {
+            "id": "physics-triple-aqa/atomic-structure",
+            "name": "Atomic Structure"
+          },
+          {
+            "id": "physics-triple-aqa/forces-moments-and-pressure",
+            "name": "Forces, Moments & Pressure"
+          },
+          {
+            "id": "physics-triple-aqa/forces-and-motion",
+            "name": "Forces and Motion"
+          },
+          {
+            "id": "physics-triple-aqa/stopping-distances-and-momentum",
+            "name": "Stopping Distances and Momentum"
+          },
+          {
+            "id": "physics-triple-aqa/wave-basics-and-em-waves",
+            "name": "Wave Basics and EM Waves"
+          },
+          {
+            "id": "physics-triple-aqa/light-radiation-and-other-waves",
+            "name": "Light, Radiation & Other Waves"
+          },
+          {
+            "id": "physics-triple-aqa/magnetism-and-electromagnetism",
+            "name": "Magnetism and Electromagnetism"
+          },
+          {
+            "id": "physics-triple-aqa/space-physics",
+            "name": "Space Physics"
+          },
+          {
+            "id": "physics-triple-aqa/physics-practical-skills",
+            "name": "Physics Practical Skills",
+            "legacyName": "Physics ractical Skills"
+          }
+        ]
+      },
+      {
+        "id": "physics-triple-edexcel",
+        "board": "Edexcel",
+        "name": "Edexcel",
+        "topics": [
+          {
+            "id": "physics-triple-edexcel/motion-and-forces",
+            "name": "Motion & Forces"
+          },
+          {
+            "id": "physics-triple-edexcel/conservation-of-energy",
+            "name": "Conservation of Energy"
+          },
+          {
+            "id": "physics-triple-edexcel/waves-and-the-electromagnetic-spectrum",
+            "name": "Waves & The Electromagnetic Spectrum"
+          },
+          {
+            "id": "physics-triple-edexcel/radioactivity",
+            "name": "Radioactivity"
+          },
+          {
+            "id": "physics-triple-edexcel/astronomy",
+            "name": "Astronomy"
+          },
+          {
+            "id": "physics-triple-edexcel/forces-and-energy",
+            "name": "Forces & Energy"
+          },
+          {
+            "id": "physics-triple-edexcel/electricity-and-circuits",
+            "name": "Electricity & Circuits"
+          },
+          {
+            "id": "physics-triple-edexcel/electric-and-magnetic-fields",
+            "name": "Electric & Magnetic Fields"
+          },
+          {
+            "id": "physics-triple-edexcel/matter",
+            "name": "Matter"
+          },
+          {
+            "id": "physics-triple-edexcel/physics-practicals",
+            "name": "Physics Practicals"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "combined-science-biology",
+    "name": "Combined Science Biology",
+    "specifications": [
+      {
+        "id": "combined-science-biology-aqa",
+        "board": "AQA",
+        "name": "AQA",
+        "topics": [
+          {
+            "id": "combined-science-biology-aqa/b1-cell-biology",
+            "name": "B1- Cell Biology"
+          },
+          {
+            "id": "combined-science-biology-aqa/b2-organisation",
+            "name": "B2- Organisation"
+          },
+          {
+            "id": "combined-science-biology-aqa/b3-infection-and-response",
+            "name": "B3- Infection & Response"
+          },
+          {
+            "id": "combined-science-biology-aqa/b4-bioenergetics",
+            "name": "B4- Bioenergetics"
+          },
+          {
+            "id": "combined-science-biology-aqa/b5-homeostasis-and-response",
+            "name": "B5- Homeostasis & Response"
+          },
+          {
+            "id": "combined-science-biology-aqa/b6a-dna-and-reproduction",
+            "name": "B6a- DNA & Reproduction"
+          },
+          {
+            "id": "combined-science-biology-aqa/b6b-variation-evolution-and-classification",
+            "name": "B6b- Variation, Evolution & Classification",
+            "legacyName": "B6b- Variation, Evolution & Classfication"
+          },
+          {
+            "id": "combined-science-biology-aqa/b7-ecology",
+            "name": "B7- Ecology"
+          }
+        ]
+      },
+      {
+        "id": "combined-science-biology-edexcel",
+        "board": "Edexcel",
+        "name": "Edexcel",
+        "topics": [
+          {
+            "id": "combined-science-biology-edexcel/key-biology-concepts",
+            "name": "Key Biology Concepts"
+          },
+          {
+            "id": "combined-science-biology-edexcel/cells-and-control",
+            "name": "Cells & Control"
+          },
+          {
+            "id": "combined-science-biology-edexcel/genetics",
+            "name": "Genetics"
+          },
+          {
+            "id": "combined-science-biology-edexcel/natural-selection-and-genetic-modification",
+            "name": "Natural Selection & Genetic Modification"
+          },
+          {
+            "id": "combined-science-biology-edexcel/health-disease-and-medicine-development",
+            "name": "Health, Disease & Medicine Development"
+          },
+          {
+            "id": "combined-science-biology-edexcel/plant-structures-and-functions",
+            "name": "Plant Structures & Functions"
+          },
+          {
+            "id": "combined-science-biology-edexcel/animal-coordination-control-and-homeostasis",
+            "name": "Animal Coordination, Control & Homeostasis"
+          },
+          {
+            "id": "combined-science-biology-edexcel/exchange-and-transport-in-animals",
+            "name": "Exchange & Transport in Animals"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "combined-science-chemistry",
+    "name": "Combined Science Chemistry",
+    "specifications": [
+      {
+        "id": "combined-science-chemistry-aqa",
+        "board": "AQA",
+        "name": "AQA",
+        "topics": [
+          {
+            "id": "combined-science-chemistry-aqa/c1-atomic-structure-and-periodic-table",
+            "name": "C1- Atomic Structure & Periodic Table"
+          },
+          {
+            "id": "combined-science-chemistry-aqa/c2-bonding-structure-and-matter-properties",
+            "name": "C2- Bonding Structure & Matter Properties"
+          },
+          {
+            "id": "combined-science-chemistry-aqa/quantitative-chemistry",
+            "name": "Quantitative Chemistry"
+          },
+          {
+            "id": "combined-science-chemistry-aqa/chemical-changes",
+            "name": "Chemical Changes"
+          },
+          {
+            "id": "combined-science-chemistry-aqa/energy-changes",
+            "name": "Energy Changes"
+          },
+          {
+            "id": "combined-science-chemistry-aqa/organic-chemistry",
+            "name": "Organic Chemistry",
+            "legacyName": "Organic Chemsitry"
+          },
+          {
+            "id": "combined-science-chemistry-aqa/chemical-analysis",
+            "name": "Chemical Analysis"
+          },
+          {
+            "id": "combined-science-chemistry-aqa/chemistry-of-the-atmosphere",
+            "name": "Chemistry of the Atmosphere",
+            "legacyName": "Chemsitry of the Atmosphere"
+          },
+          {
+            "id": "combined-science-chemistry-aqa/using-resources",
+            "name": "Using Resources"
+          }
+        ]
+      },
+      {
+        "id": "combined-science-chemistry-edexcel",
+        "board": "Edexcel",
+        "name": "Edexcel",
+        "topics": [
+          {
+            "id": "combined-science-chemistry-edexcel/key-chemistry-concepts",
+            "name": "Key Chemistry Concepts"
+          },
+          {
+            "id": "combined-science-chemistry-edexcel/states-of-matter-and-mixtures",
+            "name": "States of matter & mixtures"
+          },
+          {
+            "id": "combined-science-chemistry-edexcel/chemical-changes",
+            "name": "Chemical Changes"
+          },
+          {
+            "id": "combined-science-chemistry-edexcel/extracting-metals-and-equilibria",
+            "name": "Extracting Metals & Equilibria"
+          },
+          {
+            "id": "combined-science-chemistry-edexcel/periodic-table-groups",
+            "name": "Periodic Table Groups"
+          },
+          {
+            "id": "combined-science-chemistry-edexcel/rates-of-reaction-and-energy-changes",
+            "name": "Rates of Reaction & Energy Changes"
+          },
+          {
+            "id": "combined-science-chemistry-edexcel/fuels-and-earth-science",
+            "name": "Fuels & Earth Science"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "combined-science-physics",
+    "name": "Combined Science Physics",
+    "specifications": [
+      {
+        "id": "combined-science-physics-aqa",
+        "board": "AQA",
+        "name": "AQA",
+        "topics": [
+          {
+            "id": "combined-science-physics-aqa/energy",
+            "name": "Energy"
+          },
+          {
+            "id": "combined-science-physics-aqa/electricity",
+            "name": "Electricity"
+          },
+          {
+            "id": "combined-science-physics-aqa/particle-model-of-matter",
+            "name": "Particle Model of Matter"
+          },
+          {
+            "id": "combined-science-physics-aqa/atomic-structure",
+            "name": "Atomic Structure"
+          },
+          {
+            "id": "combined-science-physics-aqa/forces",
+            "name": "Forces"
+          },
+          {
+            "id": "combined-science-physics-aqa/waves",
+            "name": "Waves"
+          },
+          {
+            "id": "combined-science-physics-aqa/magnetism-and-electromagnetism",
+            "name": "Magnetism & Electromagnetism"
+          },
+          {
+            "id": "combined-science-physics-aqa/physics-practical-skills",
+            "name": "Physics Practical Skills"
+          }
+        ]
+      },
+      {
+        "id": "combined-science-physics-edexcel",
+        "board": "Edexcel",
+        "name": "Edexcel",
+        "topics": [
+          {
+            "id": "combined-science-physics-edexcel/motion-and-forces",
+            "name": "Motion & Forces"
+          },
+          {
+            "id": "combined-science-physics-edexcel/conservation-of-energy",
+            "name": "Conservation of Energy"
+          },
+          {
+            "id": "combined-science-physics-edexcel/waves-and-the-electromagnetic-spectrum",
+            "name": "Waves & the Electromagnetic Spectrum"
+          },
+          {
+            "id": "combined-science-physics-edexcel/radioactivity",
+            "name": "Radioactivity"
+          },
+          {
+            "id": "combined-science-physics-edexcel/forces-and-energy",
+            "name": "Forces & Energy"
+          },
+          {
+            "id": "combined-science-physics-edexcel/electricity-and-circuits",
+            "name": "Electricity & Circuits"
+          },
+          {
+            "id": "combined-science-physics-edexcel/magnetic-fields",
+            "name": "Magnetic Fields"
+          },
+          {
+            "id": "combined-science-physics-edexcel/matter",
+            "name": "Matter"
+          },
+          {
+            "id": "combined-science-physics-edexcel/combined-science-practical-skills",
+            "name": "Combined Science Practical Skills"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geography",
+    "name": "Geography",
+    "specifications": [
+      {
+        "id": "geography-aqa",
+        "board": "AQA",
+        "name": "AQA",
+        "topics": [
+          {
+            "id": "geography-aqa/natural-hazards",
+            "name": "Natural Hazards"
+          },
+          {
+            "id": "geography-aqa/tectonic-hazards",
+            "name": "Tectonic Hazards"
+          },
+          {
+            "id": "geography-aqa/weather-hazards",
+            "name": "Weather Hazards"
+          },
+          {
+            "id": "geography-aqa/climate-change",
+            "name": "Climate Change"
+          },
+          {
+            "id": "geography-aqa/ecosystems",
+            "name": "Ecosystems"
+          },
+          {
+            "id": "geography-aqa/tropical-rainforests",
+            "name": "Tropical Rainforests"
+          },
+          {
+            "id": "geography-aqa/hot-deserts",
+            "name": "Hot Deserts"
+          },
+          {
+            "id": "geography-aqa/cold-environments",
+            "name": "Cold environments"
+          },
+          {
+            "id": "geography-aqa/the-uks-coastal-landscape",
+            "name": "The UK's Coastal Landscape"
+          },
+          {
+            "id": "geography-aqa/the-uks-river-landscape",
+            "name": "The UK's River Landscape"
+          },
+          {
+            "id": "geography-aqa/the-uks-glacial-landscape",
+            "name": "The UK's glacial landscape"
+          },
+          {
+            "id": "geography-aqa/urban-issues-and-challenges",
+            "name": "Urban Issues & Challenges"
+          },
+          {
+            "id": "geography-aqa/the-changing-economic-world",
+            "name": "The Changing Economic World"
+          },
+          {
+            "id": "geography-aqa/resource-management",
+            "name": "Resource Management"
+          },
+          {
+            "id": "geography-aqa/food-supply-and-demand",
+            "name": "Food Supply & Demand"
+          },
+          {
+            "id": "geography-aqa/water-supply-and-demand",
+            "name": "Water Supply & Demand"
+          },
+          {
+            "id": "geography-aqa/energy-supply-and-demand",
+            "name": "Energy Supply & Demand"
+          },
+          {
+            "id": "geography-aqa/fieldwork-and-issue-evaluation",
+            "name": "Fieldwork & Issue Evaluation"
+          }
+        ]
+      },
+      {
+        "id": "geography-edexcel-spec-a",
+        "board": "Edexcel",
+        "name": "Edexcel Spec A",
+        "topics": [
+          {
+            "id": "geography-edexcel-spec-a/coastal-landscapes-and-processes",
+            "name": "Coastal Landscapes & Processes"
+          },
+          {
+            "id": "geography-edexcel-spec-a/river-landscapes-and-processes",
+            "name": "River Landscapes & Processes"
+          },
+          {
+            "id": "geography-edexcel-spec-a/glaciated-and-upland-landscapes-and-processes",
+            "name": "Glaciated & Upland Landscapes & Processes"
+          },
+          {
+            "id": "geography-edexcel-spec-a/weather-hazards-and-climate-change",
+            "name": "Weather Hazards & Climate Change"
+          },
+          {
+            "id": "geography-edexcel-spec-a/ecosystems-biodiversity-and-management",
+            "name": "Ecosystems, Biodiversity & Management"
+          },
+          {
+            "id": "geography-edexcel-spec-a/changing-cities",
+            "name": "Changing Cities"
+          },
+          {
+            "id": "geography-edexcel-spec-a/global-development",
+            "name": "Global Development"
+          },
+          {
+            "id": "geography-edexcel-spec-a/energy-resource-management",
+            "name": "Energy Resource Management"
+          },
+          {
+            "id": "geography-edexcel-spec-a/water-resource-management",
+            "name": "Water Resource Management"
+          },
+          {
+            "id": "geography-edexcel-spec-a/geographical-fieldwork",
+            "name": "Geographical Fieldwork"
+          },
+          {
+            "id": "geography-edexcel-spec-a/geographical-investigations",
+            "name": "Geographical Investigations"
+          }
+        ]
+      },
+      {
+        "id": "geography-edexcel-spec-b",
+        "board": "Edexcel",
+        "name": "Edexcel Spec B",
+        "topics": [
+          {
+            "id": "geography-edexcel-spec-b/hazardous-earth",
+            "name": "Hazardous Earth"
+          },
+          {
+            "id": "geography-edexcel-spec-b/development-dynamics",
+            "name": "Development Dynamics"
+          },
+          {
+            "id": "geography-edexcel-spec-b/challenges-of-an-urbanising-world",
+            "name": "Challenges of an Urbanising World"
+          },
+          {
+            "id": "geography-edexcel-spec-b/uks-evolving-physical-landscape",
+            "name": "UK's Evolving Physical Landscape"
+          },
+          {
+            "id": "geography-edexcel-spec-b/coastal-changes-and-conflict",
+            "name": "Coastal Changes & Conflict"
+          },
+          {
+            "id": "geography-edexcel-spec-b/river-processes-and-pressures",
+            "name": "River Processes & Pressures"
+          },
+          {
+            "id": "geography-edexcel-spec-b/uks-evolving-human-landscape",
+            "name": "UK's Evolving Human Landscape",
+            "legacyName": "UK's Eveolving Human Landscape"
+          },
+          {
+            "id": "geography-edexcel-spec-b/geographical-investigations",
+            "name": "Geographical Investigations"
+          },
+          {
+            "id": "geography-edexcel-spec-b/people-and-the-biosphere",
+            "name": "People & the Biosphere"
+          },
+          {
+            "id": "geography-edexcel-spec-b/forests-under-threat",
+            "name": "Forests Under Threat"
+          },
+          {
+            "id": "geography-edexcel-spec-b/consuming-energy-resources",
+            "name": "Consuming Energy Resources",
+            "legacyName": "Consuming Eneegy Resources"
+          },
+          {
+            "id": "geography-edexcel-spec-b/geographical-decisions",
+            "name": "Geographical Decisions"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history",
+    "name": "History",
+    "specifications": [
+      {
+        "id": "history-aqa",
+        "board": "AQA",
+        "name": "AQA",
+        "topics": [
+          {
+            "id": "history-aqa/how-history-works",
+            "name": "How History Works"
+          },
+          {
+            "id": "history-aqa/exam-skills-for-the-period-study",
+            "name": "Exam Skills for the Period Study"
+          },
+          {
+            "id": "history-aqa/american-people-and-the-boom",
+            "name": "American People and the 'Boom'"
+          },
+          {
+            "id": "history-aqa/americans-experiences-of-the-depression-and-new-deal",
+            "name": "Americans' Experiences of the Depression and New Deal"
+          },
+          {
+            "id": "history-aqa/post-war-america",
+            "name": "Post-War America"
+          },
+          {
+            "id": "history-aqa/germany-and-the-growth-of-democracy",
+            "name": "Germany and the Growth of Democracy"
+          },
+          {
+            "id": "history-aqa/germany-and-the-depression",
+            "name": "Germany and the Depression"
+          },
+          {
+            "id": "history-aqa/the-experiences-of-germans-under-the-nazis",
+            "name": "The Experiences of Germans Under the Nazis"
+          },
+          {
+            "id": "history-aqa/exam-skills-for-the-depth-studies",
+            "name": "Exam Skills for the Depth Studies"
+          },
+          {
+            "id": "history-aqa/peacemaking",
+            "name": "Peacemaking"
+          },
+          {
+            "id": "history-aqa/the-league-of-nations-and-international-peace",
+            "name": "The League of Nations and International Peace"
+          },
+          {
+            "id": "history-aqa/the-origins-and-outbreak-of-the-second-world-war",
+            "name": "The Origins and Outbreak of the Second World War"
+          },
+          {
+            "id": "history-aqa/elizabeths-court-and-parliament",
+            "name": "Elizabeth's Court and Parliament"
+          },
+          {
+            "id": "history-aqa/life-in-elizabethan-times",
+            "name": "Life in Elizabethan Times"
+          },
+          {
+            "id": "history-aqa/troubles-at-home-and-abroad",
+            "name": "Troubles at Home and Abroad"
+          },
+          {
+            "id": "history-aqa/exam-skills-for-the-historic-environment",
+            "name": "Exam Skills for the Historic Environment"
+          },
+          {
+            "id": "history-aqa/exam-skills-for-the-thematic-study",
+            "name": "Exam Skills for the Thematic Study"
+          },
+          {
+            "id": "history-aqa/medicine-stands-still",
+            "name": "Medicine Stands Still"
+          },
+          {
+            "id": "history-aqa/the-beginnings-of-change",
+            "name": "The Beginnings of Change"
+          },
+          {
+            "id": "history-aqa/a-revolution-in-medicine",
+            "name": "A Revolution in Medicine"
+          },
+          {
+            "id": "history-aqa/modern-medicine",
+            "name": "Modern Medicine"
+          }
+        ]
+      },
+      {
+        "id": "history-edexcel",
+        "board": "Edexcel",
+        "name": "Edexcel",
+        "topics": [
+          {
+            "id": "history-edexcel/c-1250-c-1500-medicine-in-medieval-england",
+            "name": "c.1250-c.1500: Medicine in Medieval England"
+          },
+          {
+            "id": "history-edexcel/c-1500-c-1700-the-medical-renaissance-in-england",
+            "name": "c.1500-c.1700: The Medical Renaissance in England"
+          },
+          {
+            "id": "history-edexcel/c-1700-c-1900-medicine-in-18th-and-19th-century-britain",
+            "name": "c.1700-c.1900: Medicine in 18th and 19th Century Britain"
+          },
+          {
+            "id": "history-edexcel/c-1900-present-medicine-in-modern-britain",
+            "name": "c.1900-Present: Medicine in Modern Britain"
+          },
+          {
+            "id": "history-edexcel/the-british-sector-of-the-western-front-1914-1918",
+            "name": "The British Sector of the Western Front, 1914-1918"
+          },
+          {
+            "id": "history-edexcel/the-early-settlement-of-the-west-c-1835-c-1862",
+            "name": "The Early Settlement of the West, c.1835-c.1862"
+          },
+          {
+            "id": "history-edexcel/development-of-the-plains-c-1862-c-1876",
+            "name": "Development of the Plains, c.1862-c.1876"
+          },
+          {
+            "id": "history-edexcel/later-developments-in-the-west-c-1876-c-1895",
+            "name": "Later Developments in the West, c.1876-c.1895"
+          },
+          {
+            "id": "history-edexcel/the-origins-of-the-cold-war-1941-58",
+            "name": "The Origins of the Cold War, 1941-58"
+          },
+          {
+            "id": "history-edexcel/cold-war-crises-1958-70",
+            "name": "Cold War Crises, 1958-70"
+          },
+          {
+            "id": "history-edexcel/the-end-of-the-cold-war-1970-91",
+            "name": "The End of the Cold War, 1970-91"
+          },
+          {
+            "id": "history-edexcel/queen-government-and-religion-1558-69",
+            "name": "Queen, Government and Religion, 1558-69"
+          },
+          {
+            "id": "history-edexcel/challenges-at-home-and-abroad-1569-88",
+            "name": "Challenges at Home and Abroad, 1569-88"
+          },
+          {
+            "id": "history-edexcel/elizabethan-society-in-the-age-of-exploration-1558-88",
+            "name": "Elizabethan Society in the Age of Exploration, 1558-88"
+          },
+          {
+            "id": "history-edexcel/the-weimar-republic-1918-29",
+            "name": "The Weimar Republic, 1918-29"
+          },
+          {
+            "id": "history-edexcel/hitlers-rise-to-power-1919-33",
+            "name": "Hitler's Rise to Power, 1919-33"
+          },
+          {
+            "id": "history-edexcel/nazi-control-and-dictatorship-1933-39",
+            "name": "Nazi Control and Dictatorship, 1933-39"
+          },
+          {
+            "id": "history-edexcel/life-in-nazi-germany-1933-39",
+            "name": "Life in Nazi Germany, 1933-39"
+          },
+          {
+            "id": "history-edexcel/exam-skills-thematic-study-depth-study-and-historic-environment",
+            "name": "Exam Skills- Thematic Study, Depth Study & Historic Environment"
+          }
+        ]
+      }
+    ]
+  }
+]
