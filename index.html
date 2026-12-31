@@ -155,13 +155,13 @@
     <!-- 4.5 FORGOT PASSWORD VIEW -->
     <section id="view-forgot" class="card view-panel" style="display: none;">
       <h1>Reset Password</h1>
-      <p class="subtitle">Enter your email and we'll let you reset your password.</p>
+      <p class="subtitle">We'll email you a link to choose a new password.</p>
 
       <p id="forgot-error" class="error-msg" style="display: none;"></p>
       <p id="forgot-success" class="success-msg" style="display: none; color: green;"></p>
 
       <form id="forgot-form" onsubmit="handleForgotPassword(event)">
-        <div class="form-group">
+        <div class="form-group" id="forgot-email-group">
           <label for="forgot-email">Email Address *</label>
           <input type="email" id="forgot-email" placeholder="alex@school.com" required />
         </div>
@@ -174,7 +174,7 @@
           </div>
         </div>
 
-        <button type="submit" id="forgot-submit-btn" class="btn-primary">Reset Password</button>
+        <button type="submit" id="forgot-submit-btn" class="btn-primary">Send Reset Link</button>
       </form>
 
       <p class="auth-toggle-link"><a href="#" onclick="event.preventDefault(); switchView('signin');">Back to Sign In</a></p>

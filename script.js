@@ -1,74 +1,137 @@
-
 const SUPABASE_URL = 'https://ngtoeoxsmevrbhdvhygj.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_WibYnlnGChYdOvhpZVTOZA_Sa1qv8Hq';
+const SERVICE_UNAVAILABLE = "We can't reach the sign-in service. Check your connection and reload the page.";
+
+// Read the URL before createClient(), which clears the auth details from it.
+const authUrlParams = new URLSearchParams(window.location.hash.slice(1));
+let recoveryMode = authUrlParams.get('type') === 'recovery';
+const authLinkError = authUrlParams.get('error_description');
 
 let sb = null;
 try {
- if (window.supabase) {
-   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
- }
+  if (window.supabase) {
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
 } catch (e) {
- console.warn("Supabase initialization skipped, using local fallback.");
+  console.warn("Supabase initialization failed.", e);
 }
-try {
-      if (window.supabase) {
-              sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-                  }
-                  } catch (e) {
-                      console.warn("Supabase initialization skipped, using...");
-                      }
 
-// Check active session on initial page load & listen for auth changes
+// Earlier versions stored plaintext passwords in this browser. Remove them.
+function removeStoredPasswords() {
+  const db = getUsersDB();
+  let changed = false;
+  Object.values(db).forEach(user => {
+    if (user && 'password' in user) {
+      delete user.password;
+      changed = true;
+    }
+  });
+  if (changed) saveUsersDB(db);
+}
+removeStoredPasswords();
+
 if (sb) {
-    // 1. Initial page load check
-        sb.auth.getSession().then(async ({ data: { session } }) => {
-                await handleAuthSession(session);
-                    });
+  // Do not call other sb.auth methods inside this callback: supabase-js can deadlock.
+  sb.auth.onAuthStateChange((event, session) => {
+    if (event === 'PASSWORD_RECOVERY') {
+      recoveryMode = true;
+      showNewPasswordForm();
+    } else if (event === 'SIGNED_IN') {
+      handleAuthSession(session);
+    } else if (event === 'SIGNED_OUT') {
+      showSignedOut();
+    }
+  });
+  sb.auth.getSession()
+    .then(({ data }) => handleAuthSession(data.session))
+    .catch(() => switchView('landing-page'));
+} else {
+  // Deferred so the state declared further down this file exists.
+  Promise.resolve().then(() => switchView('landing-page'));
+}
 
-                        // 2. Ongoing auth changes (login, logout, email verification clicks)
-                            sb.auth.onAuthStateChange(async (event, session) => {
-                                    if (event === 'SIGNED_IN' && session) {
-                                                await handleAuthSession(session);
-                                                        }
-                                                            });
-                                                            }
+function hasSubjects(user) {
+  return !!(user && user.subjects && Object.keys(user.subjects).length > 0);
+}
 
-                                                            // Helper function to handle routing based on user profile state
-                                                            async function handleAuthSession(session) {
-                                                                if (!session || !session.user) {
-                                                                        if (typeof switchView === 'function') switchView('landing-page');
-                                                                                return;
-                                                                                    }
+// Route the user based on their session and saved progress
+function handleAuthSession(session) {
+  if (!session || !session.user) {
+    recoveryMode = false;
+    if (authLinkError) {
+      switchView('signin');
+      showMessage('signin-error', authLinkError + ". Please request a new link.");
+    } else {
+      switchView('landing-page');
+    }
+    return;
+  }
+  if (recoveryMode) {
+    showNewPasswordForm();
+    return;
+  }
 
-                                                                                        if (typeof loadProgressFromSupabase === 'function') {
-                                                                                                const cloudData = await loadProgressFromSupabase();
-                                                                                                        if (cloudData) {
-                                                                                                                    localStorage.setItem('arkendon_users', JSON.stringify(cloudData));
-                                                                                                                            }
-                                                                                                                                }
+  const email = session.user.email.toLowerCase();
+  // SIGNED_IN also fires when the tab regains focus; don't interrupt the user.
+  if (currentUser && currentUser.email === email) return;
 
-                                                                                                                                    const email = session.user.email.toLowerCase();
-                                                                                                                                        const usersDB = typeof getUsersDB === 'function' ? getUsersDB() : {};
-                                                                                                                                            const existingUser = usersDB[email];
+  const metadata = session.user.user_metadata || {};
+  const username = metadata.username || email.split('@')[0];
+  const usersDB = getUsersDB();
+  let user = usersDB[email];
 
-                                                                                                                                                if (existingUser && existingUser.subjects && existingUser.subjects.length > 0) {
-                                                                                                                                                        currentUser = existingUser;
-                                                                                                                                                                const navUsername = document.getElementById('nav-username');
-                                                                                                                                                                        if (navUsername) navUsername.innerText = currentUser.username || email.split('@')[0];
-                                                                                                                                                                                if (typeof switchView === 'function') switchView('dashboard');
-                                                                                                                                                                                    } else {
-                                                                                                                                                                                            currentUser = existingUser || {
-                                                                                                                                                                                                        email: email,
-                                                                                                                                                                                                                    username: (session.user.user_metadata && session.user.user_metadata.username) || email.split('@')[0],
-                                                                                                                                                                                                                                subjects: []
-                                                                                                                                                                                                                                        };
-                                                                                                                                                                                                                                                if (typeof switchView === 'function') switchView('onboarding');
-                                                                                                                                                                                                                                                        if (typeof renderOnboardingSubjects === 'function') {
-                                                                                                                                                                                                                                                                    renderOnboardingSubjects();
-                                                                                                                                                                                                                                                                            }
-                                                                                                                                                                                                                                                                                }
-                                                                                                                                                                                                                                                                                }
-                                                                                                                                                                                                                                                                                
+  // An earlier bug saved progress under the key "undefined", with no owner recorded.
+  const orphan = usersDB['undefined'];
+  if (!hasSubjects(user) && hasSubjects(orphan) &&
+      confirm("We found revision progress saved on this device without an account. Is it yours?")) {
+    user = { ...orphan, email, username };
+    usersDB[email] = user;
+    delete usersDB['undefined'];
+    saveUsersDB(usersDB);
+  }
+
+  currentUser = { subjects: {}, ...user, email, username: (user && user.username) || username };
+  document.getElementById('nav-username').innerText = currentUser.username;
+
+  if (hasSubjects(currentUser)) {
+    startNewDayIfNeeded();
+    switchView('dashboard');
+  } else {
+    renderOnboardingSubjects();
+    switchView('onboarding');
+  }
+}
+
+function startNewDayIfNeeded() {
+  const today = new Date();
+  if (currentUser.lastStudiedDate === today.toDateString()) return;
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (currentUser.lastStudiedDate !== yesterday.toDateString()) {
+    currentUser.streakDays = 1;
+  }
+  currentUser.lastStudiedDate = today.toDateString();
+  currentUser.todayMinutes = 0;
+  saveCurrentUserData();
+}
+
+function showMessage(id, text) {
+  const el = document.getElementById(id);
+  el.innerText = text || '';
+  el.style.display = text ? 'block' : 'none';
+}
+
+function showSignedOut() {
+  closeTimerModal();
+  ['confidence-modal', 'add-subject-modal', 'settings-modal'].forEach(id => {
+    document.getElementById(id).style.display = 'none';
+  });
+  currentUser = null;
+  recoveryMode = false;
+  openSubjectCards.clear();
+  showNewPasswordFields(false);
+  switchView('signin');
+}
 
 // EXAM BOARD DATA DICTIONARY
 const EXAM_BOARD_DATA = {
@@ -115,7 +178,6 @@ const EXAM_BOARD_DATA = {
 
 // Global Application State
 let currentUser = null;
-let pendingSignUpData = null;
 let activeTimer = null;
 let timerSecondsRemaining = 1800;
 let currentTimerTarget = { subject: "", subtopic: "" };
@@ -135,11 +197,6 @@ function getUsersDB() {
 }
 function saveUsersDB(db) {
   localStorage.setItem('arkendon_users', JSON.stringify(db));
-  saveProgressToSupabase(db);
-}
-async function saveProgressToSupabase(db) {
-  // Prevents ReferenceError while saving locally; add Supabase sync logic here later
-  console.log("Ready to sync to Supabase:", db);
 }
 
 
@@ -172,49 +229,34 @@ function switchView(viewName) {
   }
 }
 
-// 1. Sign Up Step 1: Account Checks (Resilient Fallback)
+// 1. Sign Up
 async function handleSignUp(event) {
-      if (event && typeof event.preventDefault === 'function') {
-              event.preventDefault();
-                  }
-                      const username = document.getElementById('signup-username').value.trim();
-                          const email = document.getElementById('signup-email').value.trim().toLowerCase();
-                              const password = document.getElementById('signup-password').value;
-                                  const errorEl = document.getElementById('signup-error');
+  event.preventDefault();
+  const username = document.getElementById('signup-username').value.trim();
+  const email = document.getElementById('signup-email').value.trim().toLowerCase();
+  const password = document.getElementById('signup-password').value;
+  showMessage('signup-error', '');
 
-                                      try {
-                                              if (sb) {
-                                                          const { data, error } = await sb.auth.signUp({
-                                                                          email: email,
-                                                                                          password: password,
-                                                                                                          options: { data: { username: username } }
-                                                                                                                      });
-                                                                                                                                  if (error) {
-                                                                                                                                                  throw error;
-                                                                                                                                                              }
-                                                                                                                                                                      }
-
-                                                                                                                                                                              if (errorEl) errorEl.style.display = 'none';
-
-                                                                                                                                                                                      pendingSignUpData = {
-                                                                                                                                                                                                  username: username,
-                                                                                                                                                                                                              email: email,
-                                                                                                                                                                                                                          password: password,
-                                                                                                                                                                                                                                      subjects: {},
-                                                                                                                                                                                                                                                  todayMinutes: 0,
-                                                                                                                                                                                                                                                              lastStudiedDate: new Date().toDateString()
-                                                                                                                                                                                                                                                                      };
-
-                                                                                                                                                                                                                                                                              renderOnboardingSubjects();
-                                                                                                                                                                                                                                                                                      switchView('verification');
-                                                                                                                                                                                                                                                                                              document.getElementById('verify-email-display').innerText = email;
-                                                                                                                                                                                                                                                                                                  } catch (err) {
-                                                                                                                                                                                                                                                                                                          if (errorEl) {
-                                                                                                                                                                                                                                                                                                                      errorEl.innerText = "Error: " + err.message;
-                                                                                                                                                                                                                                                                                                                                  errorEl.style.display = 'block';
-                                                                                                                                                                                                                                                                                                                                          }
-                                                                                                                                                                                                                                                                                                                                              }
-                                                                                                                                                                                                                                                                                                                                              }                                                                                                                                          
+  try {
+    if (!sb) throw new Error(SERVICE_UNAVAILABLE);
+    const { data, error } = await sb.auth.signUp({
+      email,
+      password,
+      options: { data: { username } }
+    });
+    if (error) throw error;
+    document.getElementById('signup-password').value = '';
+    if (data.session) {
+      // Email confirmation is turned off, so the user is already signed in.
+      handleAuthSession(data.session);
+    } else {
+      document.getElementById('verify-email-display').innerText = email;
+      switchView('verification');
+    }
+  } catch (err) {
+    showMessage('signup-error', "Error: " + err.message);
+  }
+}
 
 
 // Render Onboarding Subject Picker
@@ -268,6 +310,7 @@ function renderOnboardingSubjects() {
 
 function completeOnboarding() {
   try {
+    if (!currentUser || !currentUser.email) throw new Error("Please sign in first.");
     const availableSubjects = Object.keys(EXAM_BOARD_DATA);
     const subjectsData = {};
     const retentionInput = document.getElementById('retention-days');
@@ -290,7 +333,9 @@ function completeOnboarding() {
 
 
     currentUser = {
-      ...pendingSignUpData,
+      todayMinutes: 0,
+      lastStudiedDate: new Date().toDateString(),
+      ...currentUser,
       subjects: subjectsData,
       retentionDropDays,
       id: 'user-' + Date.now()
@@ -311,42 +356,19 @@ function completeOnboarding() {
 // 4. Sign In Authentication
 async function handleSignIn(event) {
   event.preventDefault();
-  const cloudData = await loadProgressFromSupabase();
-  if (cloudData) {
-    localStorage.setItem('arkendon_users', JSON.stringify(cloudData));
-  }
   const email = document.getElementById('signin-email').value.trim().toLowerCase();
   const password = document.getElementById('signin-password').value;
-  const errorEl = document.getElementById('signin-error');
-  const usersDB = getUsersDB();
-  const user = usersDB[email];
+  showMessage('signin-error', '');
 
-  if (!user || user.password !== password) {
-    errorEl.innerText = "Incorrect email address or password.";
-    errorEl.style.display = 'block';
-    return;
+  try {
+    if (!sb) throw new Error(SERVICE_UNAVAILABLE);
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    document.getElementById('signin-password').value = '';
+    handleAuthSession(data.session);
+  } catch (err) {
+    showMessage('signin-error', err.message);
   }
-
-  errorEl.style.display = 'none';
-  currentUser = user;
-
-
-  const todayStr = new Date().toDateString();
-  if (user.lastStudiedDate !== todayStr) {
-    const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
-    if (user.lastStudiedDate !== yesterday.toDateString()) {
-      user.streakDays = 1;
-    }
-    user.lastStudiedDate = todayStr;
-    user.todayMinutes = 0;
-    usersDB[email] = user;
-    saveUsersDB(usersDB);
-  }
-
-  const navUsername = document.getElementById('nav-username');
-  if (navUsername) navUsername.innerText = user.username;
-  switchView('dashboard');
 }
 
 // 5. Render Dashboard
@@ -675,9 +697,26 @@ function saveSubjectChanges() {
 }
 
 
-function logout() {
- currentUser = null;
- switchView('signin');
+async function logout() {
+  if (sb) {
+    let failed = false;
+    try {
+      // 'local' ends the session on this device only.
+      const { error } = await sb.auth.signOut({ scope: 'local' });
+      failed = !!error;
+    } catch (e) {
+      failed = true;
+    }
+    if (failed) {
+      // Offline: supabase-js may keep the session, so clear it from this device.
+      Object.keys(localStorage)
+        .filter(key => key.startsWith('sb-') && key.includes('-auth-token'))
+        .forEach(key => localStorage.removeItem(key));
+      window.location.reload();
+      return;
+    }
+  }
+  showSignedOut();
 }
 
 
@@ -692,57 +731,50 @@ function toggleSettingsModal(show) {
 }
 
 
-let pendingResetEmail = null;
-function handleForgotPassword(event) {
- event.preventDefault();
- const email = document.getElementById('forgot-email').value.trim().toLowerCase();
- const errorEl = document.getElementById('forgot-error');
- const successEl = document.getElementById('forgot-success');
- const newPassGroup = document.getElementById('new-password-group');
- const submitBtn = document.getElementById('forgot-submit-btn');
- const usersDB = getUsersDB();
+// Password reset: request an emailed link, then choose a new password after opening it
+function showNewPasswordFields(show) {
+  document.getElementById('new-password-group').style.display = show ? 'block' : 'none';
+  document.getElementById('forgot-email-group').style.display = show ? 'none' : 'block';
+  document.getElementById('forgot-email').disabled = show;
+  document.getElementById('forgot-new-password').value = '';
+  document.getElementById('forgot-submit-btn').innerText = show ? "Save New Password" : "Send Reset Link";
+  showMessage('forgot-error', '');
+  showMessage('forgot-success', '');
+}
 
+function showNewPasswordForm() {
+  showNewPasswordFields(true);
+  switchView('forgot');
+}
 
- if (!usersDB[email]) {
-   errorEl.innerText = "No account found with this email address.";
-   errorEl.style.display = 'block';
-   successEl.style.display = 'none';
-   return;
- }
+async function handleForgotPassword(event) {
+  event.preventDefault();
+  showMessage('forgot-error', '');
+  showMessage('forgot-success', '');
 
+  try {
+    if (!sb) throw new Error(SERVICE_UNAVAILABLE);
 
- errorEl.style.display = 'none';
- if (pendingResetEmail !== email) {
-   pendingResetEmail = email;
-   newPassGroup.style.display = 'block';
-   document.getElementById('forgot-email').disabled = true;
-   submitBtn.innerText = "Save New Password";
-   successEl.innerText = "Account found! Enter your new password below.";
-   successEl.style.display = 'block';
-   return;
- }
+    if (!recoveryMode) {
+      const email = document.getElementById('forgot-email').value.trim().toLowerCase();
+      const { error } = await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      if (error) throw error;
+      showMessage('forgot-success', "If that email has an account, we've sent it a reset link.");
+      return;
+    }
 
-
- const newPassword = document.getElementById('forgot-new-password').value;
- if (!newPassword || newPassword.length < 6) {
-   errorEl.innerText = "Password must be at least 6 characters.";
-   errorEl.style.display = 'block';
-   return;
- }
-
-
- const updatedUser = usersDB[email];
- updatedUser.password = newPassword;
- usersDB[email] = updatedUser;
- saveUsersDB(usersDB);
-
-
- newPassGroup.style.display = 'none';
- submitBtn.innerText = "Reset Password";
- successEl.style.display = 'none';
- alert('Password successfully reset! Please sign in with your new password.');
- pendingResetEmail = null;
- document.getElementById('forgot-email').disabled = false;
- document.getElementById('forgot-email').value = '';
- document.getElementById('forgot-new-password').value = '';
- switchView('signin'); }
+    const password = document.getElementById('forgot-new-password').value;
+    if (password.length < 6) throw new Error("Password must be at least 6 characters.");
+    const { error } = await sb.auth.updateUser({ password });
+    if (error) throw error;
+    recoveryMode = false;
+    showNewPasswordFields(false);
+    alert('Password successfully reset!');
+    const { data } = await sb.auth.getSession();
+    handleAuthSession(data.session);
+  } catch (err) {
+    showMessage('forgot-error', err.message);
+  }
+}

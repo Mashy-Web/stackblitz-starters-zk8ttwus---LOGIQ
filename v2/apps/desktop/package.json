@@ -1,0 +1,44 @@
+{
+  "name": "@arkendon/desktop",
+  "productName": "Arkendon",
+  "description": "GCSE revision tracker",
+  "author": "Arkendon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir --publish never"
+  },
+  "build": {
+    "appId": "app.arkendon.desktop",
+    "files": [
+      "src/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../web/dist",
+        "to": "web"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.education"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Education"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
