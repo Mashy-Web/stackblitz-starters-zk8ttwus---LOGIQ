@@ -71,6 +71,23 @@ describe('accounts', () => {
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('No practice account'));
   });
 
+  it('lets an unconfirmed student resend the email, and explains a failure to send', async () => {
+    const resendVerification = vi
+      .fn(async () => {})
+      .mockRejectedValueOnce(new Error('Error sending confirmation email'));
+    const signIn = async () => 'verify-email' as const;
+    render(<App backend={{ ...createPracticeBackend(), linkError: 'x', signIn, resendVerification }} />);
+    await user.type(screen.getByLabelText('Email Address'), 'a@b.com');
+    await user.type(screen.getByLabelText('Password'), 'secret1');
+    await press('Sign In');
+    await screen.findByText('Check Your Inbox');
+    await press('Resend Email');
+    expect((await screen.findByRole('alert')).textContent).toContain('problem on our side');
+    await press('Resend Email');
+    await screen.findByText(/Email sent/);
+    expect(resendVerification).toHaveBeenLastCalledWith('a@b.com');
+  });
+
   it('asks for a new password when opened from a reset link', async () => {
     await reachDashboard();
     cleanup();

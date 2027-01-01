@@ -121,6 +121,40 @@ function showMessage(id, text) {
   el.style.display = text ? 'block' : 'none';
 }
 
+function authErrorMessage(err) {
+  if (err.code === 'over_email_send_rate_limit') {
+    return "Too many emails have been sent recently. Please wait a while and try again.";
+  }
+  if (/error sending .*email/i.test(err.message)) {
+    return "We couldn't send your email because of a problem on our side. Please try again later.";
+  }
+  return err.message;
+}
+
+function showVerification(email) {
+  document.getElementById('verify-email-display').innerText = email;
+  showMessage('verify-error', '');
+  showMessage('verify-success', '');
+  switchView('verification');
+}
+
+async function resendVerification() {
+  const button = document.getElementById('resend-btn');
+  const email = document.getElementById('verify-email-display').innerText;
+  showMessage('verify-error', '');
+  showMessage('verify-success', '');
+  button.disabled = true;
+  try {
+    const { error } = await sb.auth.resend({ type: 'signup', email });
+    if (error) throw error;
+    showMessage('verify-success', "Email sent. Check your spam folder too.");
+  } catch (err) {
+    showMessage('verify-error', authErrorMessage(err));
+  } finally {
+    button.disabled = false;
+  }
+}
+
 function showSignedOut() {
   closeTimerModal();
   ['confidence-modal', 'add-subject-modal', 'settings-modal'].forEach(id => {
@@ -245,16 +279,19 @@ async function handleSignUp(event) {
       options: { data: { username } }
     });
     if (error) throw error;
+    // Supabase reports an existing account as a user with no identities, and sends no email.
+    if (data.user && data.user.identities && data.user.identities.length === 0) {
+      throw new Error("That email is already registered. Sign in, or reset your password if you've forgotten it.");
+    }
     document.getElementById('signup-password').value = '';
     if (data.session) {
       // Email confirmation is turned off, so the user is already signed in.
       handleAuthSession(data.session);
     } else {
-      document.getElementById('verify-email-display').innerText = email;
-      switchView('verification');
+      showVerification(email);
     }
   } catch (err) {
-    showMessage('signup-error', "Error: " + err.message);
+    showMessage('signup-error', authErrorMessage(err));
   }
 }
 
@@ -367,7 +404,11 @@ async function handleSignIn(event) {
     document.getElementById('signin-password').value = '';
     handleAuthSession(data.session);
   } catch (err) {
-    showMessage('signin-error', err.message);
+    if (err.code === 'email_not_confirmed') {
+      showVerification(email);
+      return;
+    }
+    showMessage('signin-error', authErrorMessage(err));
   }
 }
 
@@ -775,6 +816,6 @@ async function handleForgotPassword(event) {
     const { data } = await sb.auth.getSession();
     handleAuthSession(data.session);
   } catch (err) {
-    showMessage('forgot-error', err.message);
+    showMessage('forgot-error', authErrorMessage(err));
   }
 }

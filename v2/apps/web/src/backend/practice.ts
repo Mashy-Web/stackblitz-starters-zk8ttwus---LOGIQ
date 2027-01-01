@@ -70,7 +70,10 @@ export function createPracticeBackend(): Backend {
     async signIn(email) {
       if (!read().students[email]) throw new Error('No practice account with that email. Create one first.');
       setCurrentEmail(email);
+      return 'signed-in';
     },
+
+    async resendVerification() {},
 
     async signOut() {
       setCurrentEmail(null);

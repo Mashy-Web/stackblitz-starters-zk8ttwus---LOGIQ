@@ -74,3 +74,10 @@ it('sends reset links to the website', async () => {
   await backend().requestPasswordReset('a@b.com');
   expect(calls[0]!.url.searchParams.get('redirect_to')).toBe('https://site.test/');
 });
+
+it('says when an email is already registered', async () => {
+  reply = () => ({ id: 'u', email: 'a@b.com', identities: [] });
+  await expect(backend().signUp('Al', 'a@b.com', 'secret1')).rejects.toThrow(/already registered/);
+  reply = () => ({ id: 'u', email: 'a@b.com', identities: [{ id: 'i' }] });
+  expect(await backend().signUp('Al', 'a@b.com', 'secret1')).toBe('verify-email');
+});

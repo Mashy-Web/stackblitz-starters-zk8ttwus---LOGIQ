@@ -21,7 +21,8 @@ export interface Backend {
   /** Calls back with the current user straight away, then on every change. Returns an unsubscribe function. */
   onUserChange(callback: (user: User | null) => void): () => void;
   signUp(username: string, email: string, password: string): Promise<'signed-in' | 'verify-email'>;
-  signIn(email: string, password: string): Promise<void>;
+  signIn(email: string, password: string): Promise<'signed-in' | 'verify-email'>;
+  resendVerification(email: string): Promise<void>;
   signOut(): Promise<void>;
   requestPasswordReset(email: string): Promise<void>;
   updatePassword(password: string): Promise<void>;

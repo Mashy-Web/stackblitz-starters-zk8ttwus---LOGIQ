@@ -131,7 +131,13 @@ export function AuthScreens({ backend, startAtSignIn }: { backend: Backend; star
               subtitle="Welcome back! Please enter your details."
               submitLabel="Sign In"
               initialError={backend.linkError ? `${backend.linkError}. Please request a new link.` : undefined}
-              onSubmit={(field) => backend.signIn(cleanEmail(field('email')), field('password'))}
+              onSubmit={async (field) => {
+                const address = cleanEmail(field('email'));
+                if ((await backend.signIn(address, field('password'))) === 'verify-email') {
+                  setEmail(address);
+                  setView('verify');
+                }
+              }}
             >
               <EmailField />
               <PasswordField label="Password" />
@@ -167,15 +173,45 @@ export function AuthScreens({ backend, startAtSignIn }: { backend: Backend; star
 
         {view === 'verify' && (
           <>
-            <h1>Check Your Inbox</h1>
-            <p>
-              Please click the verification link sent to <strong>{email}</strong>.
-            </p>
+            <VerifyEmail email={email} onResend={() => backend.resendVerification(email)} />
             <p className="auth-toggle-link">{link('signin', 'Back to sign in')}</p>
           </>
         )}
       </section>
     </main>
+  );
+}
+
+function VerifyEmail({ email, onResend }: { email: string; onResend: () => Promise<void> }) {
+  const [sent, setSent] = useState(false);
+  const { busy, error, run } = useAction();
+  function resend() {
+    setSent(false);
+    void run(async () => {
+      await onResend();
+      setSent(true);
+    });
+  }
+  return (
+    <>
+      <h1>Check Your Inbox</h1>
+      <p>
+        Please click the verification link sent to <strong>{email}</strong>.
+      </p>
+      {error && (
+        <p className="error-msg" role="alert">
+          {error}
+        </p>
+      )}
+      {sent && (
+        <p className="success-msg" role="status">
+          Email sent. Check your spam folder too.
+        </p>
+      )}
+      <button type="button" className="btn-primary" disabled={busy} onClick={resend}>
+        Resend Email
+      </button>
+    </>
   );
 }
 

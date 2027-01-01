@@ -65,11 +65,28 @@ export function createSupabaseBackend(url: string, key: string, siteUrl: string)
         options: { data: { username }, emailRedirectTo: siteUrl },
       });
       if (error) throw error;
+      // Supabase reports an existing account as a user with no identities, and sends no email.
+      if (data.user?.identities?.length === 0) {
+        throw new Error(
+          "That email is already registered. Sign in, or reset your password if you've forgotten it.",
+        );
+      }
       return data.session ? 'signed-in' : 'verify-email';
     },
 
     async signIn(email, password) {
       const { error } = await auth.signInWithPassword({ email, password });
+      if (error?.code === 'email_not_confirmed') return 'verify-email';
+      if (error) throw error;
+      return 'signed-in';
+    },
+
+    async resendVerification(email) {
+      const { error } = await auth.resend({
+        type: 'signup',
+        email,
+        options: { emailRedirectTo: siteUrl },
+      });
       if (error) throw error;
     },
 
